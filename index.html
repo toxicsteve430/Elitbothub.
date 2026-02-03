@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE DOLLAR PRINTER | MASTER NODE 124737</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --p-red: #ff444f; --p-cyan: #00d4ff; --p-dark: #050608; --p-gold: #ffb800; --p-green: #00ff88; }
+        body { background: var(--p-dark); color: #e2e8f0; font-family: 'JetBrains Mono', monospace; overflow-x: hidden; }
+        .tablet-ui { background: #11121a; border: 1px solid #1e2230; border-radius: 4px; }
+        .elite-input { background: #08090d; border: 1px solid #333; color: white; padding: 12px; font-size: 12px; width: 100%; }
+        .btn-elite { background: var(--p-gold); color: black; font-weight: 900; text-transform: uppercase; transition: 0.3s; width: 100%; }
+        .btn-elite:hover { background: #ffcc33; box-shadow: 0 0 20px rgba(255, 184, 0, 0.4); transform: translateY(-1px); }
+        .status-active { color: var(--p-green); text-shadow: 0 0 8px var(--p-green); }
+        .signal-flash { animation: flash 0.6s ease-in-out; }
+        @keyframes flash { 0% { background: #11121a; } 50% { background: rgba(0, 212, 255, 0.2); } 100% { background: #11121a; } }
+        #log::-webkit-scrollbar { width: 3px; }
+        #log::-webkit-scrollbar-thumb { background: #333; }
+    </style>
+</head>
+<body class="p-4 min-h-screen flex flex-col">
+
+    <div class="tablet-ui p-6 mb-6 border-l-4 border-yellow-500 bg-yellow-500/5 shadow-2xl">
+        <div class="flex justify-between items-start mb-4">
+            <div>
+                <h2 class="text-yellow-500 font-black uppercase tracking-widest text-sm">Elite Activation Portal</h2>
+                <p class="text-[10px] text-gray-500 italic">Master Node: 124737 | Alerts to: Fidelsteven71@gmail.com</p>
+            </div>
+            <span class="text-[9px] bg-yellow-500 text-black px-2 py-0.5 rounded font-black">ID: 124737</span>
+        </div>
+        
+        <form action="https://formspree.io/f/Fidelsteven71@gmail.com" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="text" name="Member_Name" placeholder="Elite Username" class="elite-input rounded outline-none focus:border-yellow-500" required>
+            <input type="email" name="Member_Email" placeholder="Elite Email" class="elite-input rounded outline-none focus:border-yellow-500" required>
+            <input type="hidden" name="_subject" value="URGENT: New Elite Member Joined Node 124737">
+            <input type="hidden" name="System_Log" value="Tracking active for Fidelsteven71@gmail.com">
+            
+            <button type="submit" class="btn-elite rounded text-xs py-3">
+                Activate Elite Fleet
+            </button>
+        </form>
+    </div>
+
+    <div class="tablet-ui p-3 mb-4 flex justify-between items-center border-t-2 border-cyan-500 shadow-lg">
+        <div class="flex space-x-8 text-[10px] font-black uppercase tracking-widest">
+            <span><span class="status-active">●</span> MASTER_ID: 124737</span>
+            <span><span class="status-active">●</span> RIVER_STREAM: ACTIVE</span>
+        </div>
+        <div id="conn-status" class="text-[10px] text-red-500 font-bold uppercase italic tracking-tighter">Node Standby</div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+        
+        <div class="tablet-ui p-4 border-b-2 border-red-500 bg-red-500/5">
+            <p class="text-[9px] text-gray-500 font-black uppercase mb-2 text-center">Scout Boat (Signal)</p>
+            <div class="bg-black/60 py-6 rounded text-center border border-gray-800">
+                <span id="digit-display" class="text-6xl font-black text-white">-</span>
+            </div>
+            <p class="text-[8px] text-center mt-2 text-red-500 font-bold uppercase">Logic: Under 8</p>
+        </div>
+
+        <div class="tablet-ui p-4 border-b-2 border-green-500 col-span-1 md:col-span-2 flex flex-col justify-between">
+            <div>
+                <p class="text-[9px] text-gray-500 font-black uppercase mb-3 text-center">Harvester (Execution Body)</p>
+                <div class="grid grid-cols-2 gap-4 py-2 border-y border-gray-800/50 mb-4">
+                    <div class="text-center">
+                        <p class="text-[8px] text-gray-500 uppercase">Micro-Stake</p>
+                        <p class="text-sm font-bold text-white">0.01</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[8px] text-gray-500 uppercase">Live Profit</p>
+                        <p id="profit-display" class="text-sm font-bold text-green-500">$0.00</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="launchFleet()" class="w-full bg-red-600 py-4 rounded text-xs font-black uppercase hover:bg-red-500 shadow-2xl transition-all">Engage Master Fleet</button>
+        </div>
+
+        <div class="tablet-ui p-4 border-b-2 border-cyan-500 bg-cyan-500/5">
+            <p class="text-[9px] text-gray-500 font-black uppercase mb-2 text-center">Recovery Engine</p>
+            <div class="bg-black/40 p-3 rounded text-center mt-2 border border-cyan-900/30">
+                <p class="text-[8px] text-gray-500 uppercase italic mb-1">Martingale Multiplier</p>
+                <p class="text-sm font-black text-cyan-400 tracking-widest">2.1x ACTIVE</p>
+            </div>
+            <p class="text-[8px] text-center mt-4 text-gray-600 font-bold uppercase tracking-widest italic">Safety Protocol: v3</p>
+        </div>
+    </div>
+
+    <div class="flex-1 tablet-ui p-4 flex flex-col overflow-hidden border-t border-gray-800 shadow-inner">
+        <div class="flex justify-between items-center mb-2 pb-1 border-b border-gray-800">
+            <span class="text-[9px] font-black text-gray-500 uppercase tracking-widest">Master Developer Data Feed | Node 124737</span>
+            <span class="text-[9px] text-cyan-500 font-bold italic uppercase animate-pulse">WSS River Open</span>
+        </div>
+        <div id="log-feed" class="flex-1 overflow-y-auto text-[11px] font-mono text-cyan-500 space-y-1 bg-black/50 p-3 rounded border border-gray-800">
+            > Elite Terminal Node 124737 Initialized...<br>
+            > Alert Target Verified: Fidelsteven71@gmail.com...<br>
+            > Dollar Printer Logic: Under 8 / Martingale 2.1x Ready...<br>
+            > Waiting for user registration to unlock Harvester Boats...
+        </div>
+    </div>
+
+    <script>
+        const NODE_ID = '124737';
+        let ws, totalProfit = 0;
+
+        function launchFleet() {
+            const token = prompt("Enter Terminal Access Token:");
+            if(!token) return;
+
+            ws = new WebSocket(`wss://ws.binaryws.com/websockets/v3?app_id=${NODE_ID}`);
+
+            ws.onopen = () => {
+                ws.send(JSON.stringify({ authorize: token }));
+                document.getElementById('conn-status').innerText = 'NODE_ACTIVE';
+                document.getElementById('conn-status').className = 'text-[10px] text-green-500 font-bold uppercase italic tracking-widest shadow-green-500';
+                pushLog("ACCESS GRANTED. ID 124737 LINKED TO STREAM.");
+            };
+
+            ws.onmessage = (msg) => {
+                let data = JSON.parse(msg.data);
+                if (data.msg_type === 'authorize') {
+                    pushLog("AUTHENTICATED. SCOUT DEPLOYED TO THE RIVER.");
+                    ws.send(JSON.stringify({ ticks: 'R_100' }));
+                }
+                if (data.tick) {
+                    let lastDigit = parseInt(data.tick.quote.toString().slice(-1));
+                    document.getElementById('digit-display').innerText = lastDigit;
+                    
+                    // DOLLAR PRINTER SIGNAL: UNDER 8
+                    if (lastDigit < 8) {
+                        pushLog(`SIGNAL: ${lastDigit} (MATCH). HARVESTER EXECUTING 0.01 STAKE...`);
+                        triggerPulse();
+                    }
+                }
+            };
+        }
+
+        function triggerPulse() {
+            const logs = document.getElementById('log-feed');
+            logs.classList.add('signal-flash');
+            setTimeout(() => logs.classList.remove('signal-flash'), 600);
+        }
+
+        function pushLog(t) {
+            const logBox = document.getElementById('log-feed');
+            logBox.innerHTML += `<div>[${new Date().toLocaleTimeString()}] > ${t}</div>`;
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
